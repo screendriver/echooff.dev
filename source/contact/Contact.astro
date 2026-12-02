@@ -1,15 +1,14 @@
 ---
 import { icons } from "feather-icons";
+import SectionHeading from "../layouts/SectionHeading.astro";
 import { contactEmailAddress } from "./contact-email.js";
 ---
 
 <section>
-	<h2>
+	<SectionHeading>
 		Contact
-		<Fragment set:html={icons.mail?.toSvg()} />
-	</h2>
-
-	<hr />
+		<Fragment slot="icon" set:html={icons.mail?.toSvg()} />
+	</SectionHeading>
 
 	<address>
 		<a aria-label={`Email ${contactEmailAddress}`} href={`mailto:${contactEmailAddress}`}>
@@ -24,31 +23,16 @@ import { contactEmailAddress } from "./contact-email.js";
 	</address>
 </section>
 
-<style lang="scss">
-	@use "../styles/variables";
-	@use "../styles/mixins";
-
+<style>
 	section {
-		background-color: variables.$selection;
+		background-color: var(--color-selection);
 		padding: 1rem;
-
-		@media (min-width: variables.$large-width) {
+	}
+	@media (min-width: 64rem) {
+		section {
 			padding: 2.5rem;
 		}
 	}
-
-	h2 {
-		@include mixins.heading;
-
-		:global(svg) {
-			@include mixins.heading-icon;
-		}
-	}
-
-	hr {
-		@include mixins.divider;
-	}
-
 	address {
 		margin: auto;
 		display: grid;
@@ -64,10 +48,11 @@ import { contactEmailAddress } from "./contact-email.js";
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		color: variables.$foreground;
+		color: var(--color-foreground);
 		text-decoration: none;
-
-		@media (min-width: variables.$medium-width) {
+	}
+	@media (min-width: 48rem) {
+		a {
 			margin: 0 2.25rem;
 		}
 	}
@@ -78,8 +63,9 @@ import { contactEmailAddress } from "./contact-email.js";
 
 	a:last-child {
 		justify-self: start;
-
-		@media (min-width: variables.$medium-width) {
+	}
+	@media (min-width: 48rem) {
+		a:last-child {
 			margin-left: 2.25rem;
 		}
 	}

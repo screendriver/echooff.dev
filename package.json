@@ -69,7 +69,6 @@
 		"prettier-plugin-astro": "1.1.2",
 		"rehype-autolink-headings": "7.1.0",
 		"rust-just": "1.59.0",
-		"sass-embedded": "1.108.2",
 		"sharp": "0.35.6",
 		"sinon": "22.1.0",
 		"tsx": "4.23.15",

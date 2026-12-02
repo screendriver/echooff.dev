@@ -1,0 +1,15 @@
+.blog-reading-progress-indicator {
+	position: fixed;
+	inset: 0 0 auto;
+	height: 0.375rem;
+	width: 100%;
+	background-color: color-mix(in srgb, var(--color-selection) 90%, transparent);
+	z-index: 1000;
+}
+
+.blog-reading-progress-indicator-fill {
+	height: 100%;
+	width: 0;
+	background-image: linear-gradient(90deg, var(--color-cyan), var(--color-purple));
+	box-shadow: 0 0 1rem color-mix(in srgb, var(--color-cyan) 55%, transparent);
+}

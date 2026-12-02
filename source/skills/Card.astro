@@ -17,9 +17,7 @@ const { link, title, description, style } = Astro.props;
 	</a>
 </li>
 
-<style lang="scss">
-	@use "../styles/variables";
-
+<style>
 	li {
 		display: flex;
 		justify-self: stretch;
@@ -28,28 +26,28 @@ const { link, title, description, style } = Astro.props;
 	}
 
 	.cyan {
-		background-image: linear-gradient(to bottom right, variables.$purple, variables.$cyan);
+		background-image: linear-gradient(to bottom right, var(--color-purple), var(--color-cyan));
 	}
 
 	.pink {
-		background-image: linear-gradient(to bottom right, variables.$yellow, variables.$pink);
+		background-image: linear-gradient(to bottom right, var(--color-yellow), var(--color-pink));
 	}
 
 	a {
-		background-color: variables.$background;
+		background-color: var(--color-background);
 		margin: 0.25rem;
 		display: block;
 		border-radius: 1rem;
 		padding: 0.75rem;
 		text-align: center;
-		color: variables.$foreground;
+		color: var(--color-foreground);
 		text-decoration: none;
 		width: 100%;
 	}
 
 	h3 {
 		display: inline;
-		background-image: linear-gradient(to right, variables.$purple, variables.$cyan);
+		background-image: linear-gradient(to right, var(--color-purple), var(--color-cyan));
 		-webkit-background-clip: text;
 		background-clip: text;
 		color: transparent;

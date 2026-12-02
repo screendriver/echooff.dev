@@ -46,9 +46,7 @@ const { publishedAt, readingTimeLabel, topic, updatedAt } = Astro.props;
 	)}
 </p>
 
-<style lang="scss">
-	@use "../styles/variables";
-
+<style>
 	.blog-entry-metadata {
 		margin: 0;
 	}
@@ -68,7 +66,7 @@ const { publishedAt, readingTimeLabel, topic, updatedAt } = Astro.props;
 
 	.blog-entry-metadata-item + .blog-entry-metadata-item::before,
 	.blog-entry-context-metadata-group::before {
-		color: rgba(variables.$foreground, 0.3);
+		color: color-mix(in srgb, var(--color-foreground) 30%, transparent);
 		content: " · ";
 	}
 
@@ -76,23 +74,19 @@ const { publishedAt, readingTimeLabel, topic, updatedAt } = Astro.props;
 		letter-spacing: -0.01em;
 	}
 
-	@media (max-width: calc(variables.$small-width - 0.02rem)) {
+	@media (max-width: 39.98rem) {
 		.blog-entry-date-metadata-group {
 			white-space: normal;
 		}
-
 		.blog-entry-date-metadata-item {
 			display: block;
 		}
-
 		.blog-entry-date-metadata-group > .blog-entry-metadata-item + .blog-entry-metadata-item::before {
 			content: none;
 		}
-
 		.blog-entry-context-metadata-group {
 			display: block;
 		}
-
 		.blog-entry-context-metadata-group::before {
 			content: none;
 		}

@@ -18,11 +18,7 @@ const { description, href, title } = Astro.props;
 	</footer>
 </article>
 
-<style lang="scss">
-	@use "../styles/variables";
-	@use "../styles/mixins";
-	@use "sass:color";
-
+<style>
 	.blog-index-entry,
 	.blog-index-entry-link {
 		display: flex;
@@ -35,7 +31,7 @@ const { description, href, title } = Astro.props;
 	}
 
 	.blog-index-entry-title {
-		color: variables.$foreground;
+		color: var(--color-foreground);
 		font-size: clamp(1.15rem, 2vw, 1.3rem);
 		font-weight: 700;
 		line-height: 1.25;
@@ -50,26 +46,30 @@ const { description, href, title } = Astro.props;
 
 	.blog-index-entry-link:hover .blog-index-entry-title,
 	.blog-index-entry-link:focus-visible .blog-index-entry-title {
-		color: variables.$cyan;
-		text-decoration-color: rgba(variables.$cyan, 0.55);
+		color: var(--color-cyan);
+		text-decoration-color: color-mix(in srgb, var(--color-cyan) 55%, transparent);
 	}
 
 	.blog-index-entry-description {
-		color: color.mix(variables.$foreground, variables.$comment, $weight: 72%);
+		color: color-mix(in srgb, var(--color-foreground) 72%, var(--color-comment));
 		font-size: 0.94rem;
 		line-height: 1.55;
 		max-width: 40rem;
 		transition: color 160ms ease-in-out;
-		@include mixins.clamp-to-lines(2);
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow: hidden;
 	}
 
 	.blog-index-entry-link:hover .blog-index-entry-description,
 	.blog-index-entry-link:focus-visible .blog-index-entry-description {
-		color: color.mix(variables.$foreground, variables.$comment, $weight: 80%);
+		color: color-mix(in srgb, var(--color-foreground) 80%, var(--color-comment));
 	}
 
 	.blog-index-entry-metadata {
-		color: rgba(variables.$foreground, 0.46);
+		color: color-mix(in srgb, var(--color-foreground) 46%, transparent);
 		font-size: 0.82rem;
 	}
 </style>

@@ -10,12 +10,10 @@ const { label } = Astro.props;
 	<slot />
 </nav>
 
-<style lang="scss">
-	@use "../styles/variables";
-
+<style>
 	.blog-archive-navigation {
 		align-items: flex-start;
-		border-bottom: 1px solid rgba(variables.$selection, 0.8);
+		border-bottom: 1px solid color-mix(in srgb, var(--color-selection) 80%, transparent);
 		display: flex;
 		flex-direction: column;
 		gap: 0.75rem;
@@ -23,7 +21,7 @@ const { label } = Astro.props;
 		padding-bottom: 1rem;
 	}
 
-	@media (min-width: variables.$small-width) {
+	@media (min-width: 40rem) {
 		.blog-archive-navigation {
 			flex-direction: row;
 		}

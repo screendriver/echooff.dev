@@ -68,12 +68,9 @@ const siteHomeUrl = createSiteHomeAbsoluteUrl(Astro.site);
 	<Footer />
 </PageShell>
 
-<style lang="scss">
-	@use "../styles/mixins";
-	@use "../styles/variables";
-
+<style>
 	.home-hero {
-		background-color: variables.$selection;
+		background-color: var(--color-selection);
 		position: relative;
 	}
 
@@ -81,17 +78,18 @@ const siteHomeUrl = createSiteHomeAbsoluteUrl(Astro.site);
 		position: relative;
 		height: 16rem;
 		overflow: hidden;
-		border-top: 1px solid variables.$purple;
-		border-bottom: 1px solid variables.$purple;
-		background-image: linear-gradient(to bottom, variables.$cyan, transparent);
-
-		@media (min-width: variables.$small-width) {
+		border-top: 1px solid var(--color-purple);
+		border-bottom: 1px solid var(--color-purple);
+		background-image: linear-gradient(to bottom, var(--color-cyan), transparent);
+	}
+	@media (min-width: 40rem) {
+		figure {
 			height: 32rem;
 		}
 	}
 
 	main {
-		color: variables.$foreground;
+		color: var(--color-foreground);
 		flex-shrink: 0;
 		flex-grow: 1;
 		flex-basis: auto;
@@ -105,8 +103,9 @@ const siteHomeUrl = createSiteHomeAbsoluteUrl(Astro.site);
 		max-width: 100%;
 		mix-blend-mode: luminosity;
 		transform: translateX(1.5rem) translateY(1.5rem) scale(1.2);
-
-		@media (min-width: variables.$small-width) {
+	}
+	@media (min-width: 40rem) {
+		.header-image {
 			transform: none;
 		}
 	}
@@ -117,28 +116,31 @@ const siteHomeUrl = createSiteHomeAbsoluteUrl(Astro.site);
 		width: 80%;
 		max-width: 640px;
 		border-radius: 0.375rem;
-		border: 1px solid variables.$selection;
-		background-color: rgba(variables.$background, 0.9);
+		border: 1px solid var(--color-selection);
+		background-color: color-mix(in srgb, var(--color-background) 90%, transparent);
 		box-shadow:
-			0 4px 6px -1px variables.$background,
-			0 2px 4px -2px variables.$background;
+			0 4px 6px -1px var(--color-background),
+			0 2px 4px -2px var(--color-background);
 		padding-bottom: 2.5rem;
-
-		@media (min-width: variables.$small-width) {
+	}
+	@media (min-width: 40rem) {
+		.terminal-window {
 			position: absolute;
 			right: 1rem;
 			bottom: 1rem;
 			width: auto;
 			margin-top: 0;
 		}
-
-		@media (min-width: variables.$large-width) {
+	}
+	@media (min-width: 64rem) {
+		.terminal-window {
 			right: 2rem;
 			bottom: 2rem;
 			padding-bottom: 4rem;
 		}
-
-		@media (min-width: variables.$extra-large-width) {
+	}
+	@media (min-width: 80rem) {
+		.terminal-window {
 			padding-bottom: 6rem;
 		}
 	}
@@ -153,9 +155,10 @@ const siteHomeUrl = createSiteHomeAbsoluteUrl(Astro.site);
 		border-top-left-radius: 0.375rem;
 		border-top-right-radius: 0.375rem;
 		padding: 0.5rem;
-		background-color: variables.$selection;
-
-		@media (min-width: variables.$medium-width) {
+		background-color: var(--color-selection);
+	}
+	@media (min-width: 48rem) {
+		.terminal-header {
 			height: 1.75rem;
 		}
 	}
@@ -166,16 +169,16 @@ const siteHomeUrl = createSiteHomeAbsoluteUrl(Astro.site);
 		left: 0.5rem;
 		display: flex;
 		flex-direction: row;
-
-		.terminal-button + .terminal-button {
-			margin-left: 0.25rem;
-		}
-
-		@media (min-width: variables.$medium-width) {
+	}
+	.terminal-buttons .terminal-button + .terminal-button {
+		margin-left: 0.25rem;
+	}
+	@media (min-width: 48rem) {
+		.terminal-buttons {
 			top: 0.5rem;
-			.terminal-button + .terminal-button {
-				margin-left: 0.5rem;
-			}
+		}
+		.terminal-buttons .terminal-button + .terminal-button {
+			margin-left: 0.5rem;
 		}
 	}
 
@@ -183,18 +186,18 @@ const siteHomeUrl = createSiteHomeAbsoluteUrl(Astro.site);
 		height: 0.5rem;
 		width: 0.5rem;
 		border-radius: 9999px;
-
-		&.red {
-			background-color: variables.$red;
-		}
-		&.yellow {
-			background-color: variables.$yellow;
-		}
-		&.green {
-			background-color: variables.$green;
-		}
-
-		@media (min-width: variables.$medium-width) {
+	}
+	.terminal-button.red {
+		background-color: var(--color-red);
+	}
+	.terminal-button.yellow {
+		background-color: var(--color-yellow);
+	}
+	.terminal-button.green {
+		background-color: var(--color-green);
+	}
+	@media (min-width: 48rem) {
+		.terminal-button {
 			height: 0.75rem;
 			width: 0.75rem;
 		}
@@ -204,48 +207,53 @@ const siteHomeUrl = createSiteHomeAbsoluteUrl(Astro.site);
 		display: block;
 		padding: 0 0.5rem;
 		font-size: 1rem;
-
-		@media (min-width: variables.$small-width) {
+	}
+	@media (min-width: 40rem) {
+		.terminal-code {
 			margin-right: 2.5rem;
 		}
-
-		@media (min-width: variables.$medium-width) {
+	}
+	@media (min-width: 48rem) {
+		.terminal-code {
 			padding: 0 1rem;
 		}
-
-		@media (min-width: variables.$large-width) {
+	}
+	@media (min-width: 64rem) {
+		.terminal-code {
 			margin-right: 5rem;
 		}
-
-		@media (min-width: variables.$extra-large-width) {
+	}
+	@media (min-width: 80rem) {
+		.terminal-code {
 			margin-right: 8rem;
 		}
 	}
 
 	.terminal-prompt {
-		color: variables.$foreground;
+		color: var(--color-foreground);
 		margin-bottom: 0.25rem;
 	}
 
 	.terminal-output {
-		background-image: linear-gradient(to right, variables.$pink, variables.$purple);
-		@include mixins.clipped-text;
+		background-image: linear-gradient(to right, var(--color-pink), var(--color-purple));
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
 	}
 
 	.cursor {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
-
-		&::after {
-			content: "";
-			position: relative;
-			display: inline-block;
-			height: 1.5rem;
-			width: 0.5rem;
-			background-color: variables.$foreground;
-			animation: cursor-blink 1.5s steps(2) infinite;
-		}
+	}
+	.cursor::after {
+		content: "";
+		position: relative;
+		display: inline-block;
+		height: 1.5rem;
+		width: 0.5rem;
+		background-color: var(--color-foreground);
+		animation: cursor-blink 1.5s steps(2) infinite;
 	}
 
 	@keyframes cursor-blink {

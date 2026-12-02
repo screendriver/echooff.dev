@@ -112,7 +112,7 @@ suite("Preact blog island integration", function () {
 	test("restores shared article-body padding", async function () {
 		const blogPostRoute = await readFile(blogPostRoutePath, "utf8");
 		const articleBodyStyleStart = blogPostRoute.indexOf(".blog-post-article-body {");
-		const desktopMediaQueryStart = blogPostRoute.indexOf("@media (min-width: variables.$small-width)");
+		const desktopMediaQueryStart = blogPostRoute.indexOf("@media (min-width: 40rem)");
 
 		assert.notStrictEqual(articleBodyStyleStart, -1);
 		assert.notStrictEqual(desktopMediaQueryStart, -1);

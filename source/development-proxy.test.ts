@@ -37,7 +37,7 @@ suite("createDevelopmentServerProxy()", function () {
 		const astroConfigurationSource = await readFile(astroConfigurationPath, "utf8");
 
 		assert.match(astroConfigurationSource, /server:\s*\{\s*proxy: developmentServerProxy\.unwrapOr\(undefined\),/u);
-		assert.match(astroConfigurationSource, /css:\s*\{\s*devSourcemap: true\s*\}/u);
+		assert.match(astroConfigurationSource, /dev:\s*\{\s*sourcemap:\s*\{\s*css: true\s*\}\s*\}/u);
 		assert.match(astroConfigurationSource, /build:\s*\{\s*manifest: true\s*\}/u);
 		assert.match(astroConfigurationSource, /esbuild:\s*\{\s*legalComments: "none"\s*\}/u);
 		assert.doesNotMatch(astroConfigurationSource, /PUBLIC_DETERMINISTIC_SERVER_URL/u);

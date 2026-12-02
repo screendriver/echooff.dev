@@ -1,13 +1,11 @@
-@use "../../styles/variables";
-
 .blog-post-reaction {
-	border-top: 1px solid rgba(variables.$selection, 0.8);
+	border-top: 1px solid color-mix(in srgb, var(--color-selection) 80%, transparent);
 	margin-top: 2.5rem;
 	padding: 1.5rem 0 0.75rem;
 }
 
 .blog-post-reaction h2 {
-	color: variables.$purple;
+	color: var(--color-purple);
 	margin: 0 0 0.75rem;
 }
 
@@ -20,21 +18,21 @@
 
 .blog-post-reaction-button {
 	background: transparent;
-	border: 1px solid variables.$comment;
+	border: 1px solid var(--color-comment);
 	border-radius: 0.35rem;
-	color: variables.$foreground;
+	color: var(--color-foreground);
 	cursor: pointer;
 	font: inherit;
 	padding: 0.4rem 0.7rem;
 }
 
 .blog-post-reaction-button:hover:not(:disabled) {
-	border-color: variables.$cyan;
-	color: variables.$cyan;
+	border-color: var(--color-cyan);
+	color: var(--color-cyan);
 }
 
 .blog-post-reaction-button:focus-visible {
-	outline: 2px solid variables.$cyan;
+	outline: 2px solid var(--color-cyan);
 	outline-offset: 2px;
 }
 
@@ -44,12 +42,12 @@
 }
 
 .blog-post-reaction-count {
-	color: variables.$comment;
+	color: var(--color-comment);
 	font-size: 1rem;
 }
 
 .blog-post-reaction-status {
-	color: variables.$comment;
+	color: var(--color-comment);
 	font-size: 0.875rem;
 	margin: 0;
 }

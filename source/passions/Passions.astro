@@ -1,14 +1,13 @@
 ---
 import { icons } from "feather-icons";
+import SectionHeading from "../layouts/SectionHeading.astro";
 ---
 
 <section>
-	<h2>
+	<SectionHeading>
 		Passions
-		<Fragment set:html={icons.heart?.toSvg()} />
-	</h2>
-
-	<hr />
+		<Fragment slot="icon" set:html={icons.heart?.toSvg()} />
+	</SectionHeading>
 
 	<ul>
 		<li>
@@ -48,66 +47,51 @@ import { icons } from "feather-icons";
 	</ul>
 </section>
 
-<style lang="scss">
-	@use "../styles/variables";
-	@use "../styles/mixins";
-
+<style>
 	section {
 		padding: 1rem;
-
-		@media (min-width: variables.$large-width) {
+	}
+	@media (min-width: 64rem) {
+		section {
 			padding: 2.5rem;
 		}
 	}
-
-	h2 {
-		@include mixins.heading;
-
-		:global(svg) {
-			@include mixins.heading-icon;
-		}
-	}
-
-	hr {
-		@include mixins.divider;
-	}
-
 	ul {
 		margin: auto;
 		display: grid;
-		max-width: variables.$large-width;
+		max-width: 64rem;
 		grid-template-columns: repeat(2, 1fr);
 		gap: 0.5rem;
-
-		@media (min-width: variables.$small-width) {
+	}
+	@media (min-width: 40rem) {
+		ul {
 			padding: 1rem;
 		}
-
-		@media (min-width: variables.$medium-width) {
+	}
+	@media (min-width: 48rem) {
+		ul {
 			grid-template-columns: repeat(3, 1fr);
 		}
-
-		li {
-			background-color: variables.$selection;
-			display: flex;
-			flex-direction: row;
-			align-items: center;
-			justify-content: center;
-			border-radius: 0.25rem;
-			padding: 0.75rem 0;
-
-			:global(svg) {
-				color: variables.$green;
-				margin-right: 0.25rem;
-			}
-		}
-
-		li:last-of-type {
-			grid-column: span 2;
-
-			@media (min-width: variables.$medium-width) {
-				grid-column: span 3;
-			}
+	}
+	ul li {
+		background-color: var(--color-selection);
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		border-radius: 0.25rem;
+		padding: 0.75rem 0;
+	}
+	ul li :global(svg) {
+		color: var(--color-green);
+		margin-right: 0.25rem;
+	}
+	ul li:last-of-type {
+		grid-column: span 2;
+	}
+	@media (min-width: 48rem) {
+		ul li:last-of-type {
+			grid-column: span 3;
 		}
 	}
 </style>

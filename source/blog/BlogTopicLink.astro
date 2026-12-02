@@ -11,19 +11,17 @@ const { href, label } = Astro.props;
 	<slot />
 </a>
 
-<style lang="scss">
-	@use "../styles/variables";
-
+<style>
 	.blog-topic-link {
-		color: variables.$cyan;
+		color: var(--color-cyan);
 		text-decoration: none;
 	}
 
 	.blog-topic-link:hover,
 	.blog-topic-link:focus-visible {
-		color: variables.$pink;
+		color: var(--color-pink);
 		text-decoration: underline;
-		text-decoration-color: rgba(variables.$pink, 0.55);
+		text-decoration-color: color-mix(in srgb, var(--color-pink) 55%, transparent);
 		text-underline-offset: 0.2rem;
 	}
 </style>

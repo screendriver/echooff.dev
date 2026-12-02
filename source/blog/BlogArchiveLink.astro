@@ -12,31 +12,28 @@ const { href } = Astro.props;
 	</span>
 </a>
 
-<style lang="scss">
-	@use "../styles/variables";
-
+<style>
 	.blog-archive-link {
-		color: variables.$cyan;
+		color: var(--color-cyan);
 		text-decoration: none;
 	}
 
-	@media (min-width: variables.$small-width) {
+	@media (min-width: 40rem) {
 		.blog-archive-link::before {
-			color: variables.$foreground;
+			color: var(--color-foreground);
 			content: "·";
 			margin-inline-end: 0.75rem;
 		}
 	}
-
 	.blog-archive-link:hover,
 	.blog-archive-link:focus-visible {
-		color: variables.$pink;
+		color: var(--color-pink);
 	}
 
 	.blog-archive-link:hover > span,
 	.blog-archive-link:focus-visible > span {
 		text-decoration: underline;
-		text-decoration-color: rgba(variables.$pink, 0.55);
+		text-decoration-color: color-mix(in srgb, var(--color-pink) 55%, transparent);
 		text-underline-offset: 0.2rem;
 	}
 </style>

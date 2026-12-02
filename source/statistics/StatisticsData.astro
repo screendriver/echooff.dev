@@ -26,11 +26,9 @@ const yearsOfExperience = currentYear.getFullYear() - careerStartYear;
 	<figure set:html={barChartIcon} />
 </StatisticsFigure>
 
-<style lang="scss">
-	@use "../styles/variables";
-
+<style>
 	figure {
-		color: variables.$green;
+		color: var(--color-green);
 		width: 1.5rem;
 		height: 1.5rem;
 		margin-top: 0.5rem;

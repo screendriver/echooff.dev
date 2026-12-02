@@ -41,9 +41,7 @@ const { webmentionSectionModel } = Astro.props;
 	</ul>
 )}
 
-<style lang="scss">
-	@use "../../../styles/variables";
-
+<style>
 	.webmention-reply-list {
 		display: flex;
 		flex-direction: column;
@@ -52,9 +50,9 @@ const { webmentionSectionModel } = Astro.props;
 	}
 
 	.webmention-reply-card {
-		border: 1px solid rgba(variables.$selection, 0.85);
+		border: 1px solid color-mix(in srgb, var(--color-selection) 85%, transparent);
 		border-radius: 0.5rem;
-		background-color: rgba(variables.$background, 0.45);
+		background-color: color-mix(in srgb, var(--color-background) 45%, transparent);
 		padding: 1rem;
 	}
 
@@ -76,26 +74,26 @@ const { webmentionSectionModel } = Astro.props;
 	}
 
 	.webmention-reply-author-row a {
-		color: variables.$foreground;
+		color: var(--color-foreground);
 		font-weight: 700;
 	}
 
 	.webmention-reply-type {
-		border: 1px solid rgba(variables.$selection, 0.9);
+		border: 1px solid color-mix(in srgb, var(--color-selection) 90%, transparent);
 		border-radius: 9999px;
-		color: variables.$pink;
+		color: var(--color-pink);
 		font-size: 0.75rem;
 		padding: 0.05rem 0.45rem;
 		text-transform: capitalize;
 	}
 
 	.webmention-reply-source {
-		color: rgba(variables.$foreground, 0.46);
+		color: color-mix(in srgb, var(--color-foreground) 46%, transparent);
 		font-size: 0.82rem;
 	}
 
 	.webmention-reply-source a {
-		color: rgba(variables.$cyan, 0.95);
+		color: color-mix(in srgb, var(--color-cyan) 95%, transparent);
 		text-decoration: none;
 	}
 

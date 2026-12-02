@@ -10,11 +10,9 @@ const { description } = Astro.props;
 	<slot />
 </cite>
 
-<style lang="scss">
-	@use "../styles/variables";
-
+<style>
 	cite {
-		color: variables.$green;
+		color: var(--color-green);
 		margin-top: 0.5rem;
 		font-size: 1.125rem;
 		font-weight: 700;

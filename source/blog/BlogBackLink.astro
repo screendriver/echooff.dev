@@ -12,12 +12,10 @@ const { href } = Astro.props;
 	</span>
 </a>
 
-<style lang="scss">
-	@use "../styles/variables";
-
+<style>
 	.blog-back-link {
 		align-items: center;
-		color: variables.$cyan;
+		color: var(--color-cyan);
 		display: inline-flex;
 		font-size: 0.9rem;
 		gap: 0.45rem;
@@ -26,9 +24,9 @@ const { href } = Astro.props;
 
 	.blog-back-link:hover,
 	.blog-back-link:focus-visible {
-		color: variables.$pink;
+		color: var(--color-pink);
 		text-decoration: underline;
-		text-decoration-color: rgba(variables.$pink, 0.55);
+		text-decoration-color: color-mix(in srgb, var(--color-pink) 55%, transparent);
 		text-underline-offset: 0.2rem;
 	}
 </style>

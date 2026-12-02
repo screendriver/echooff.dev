@@ -59,12 +59,9 @@ const impressumPageUrl = new URL("/impressum", Astro.site ?? Astro.url).toString
 	<Footer />
 </PageShell>
 
-<style lang="scss">
-	@use "sass:color";
-	@use "../styles/variables";
-
+<style>
 	.legal-page {
-		color: variables.$foreground;
+		color: var(--color-foreground);
 		display: flex;
 		flex-grow: 1;
 		justify-content: center;
@@ -72,18 +69,18 @@ const impressumPageUrl = new URL("/impressum", Astro.site ?? Astro.url).toString
 	}
 
 	article {
-		background-color: color.mix(variables.$selection, variables.$background, $weight: 32%);
-		border: 1px solid variables.$selection;
+		background-color: color-mix(in srgb, var(--color-selection) 32%, var(--color-background));
+		border: 1px solid var(--color-selection);
 		border-radius: 0.5rem;
 		box-shadow:
-			0 1.5rem 3rem rgba(variables.$background, 0.5),
-			inset 0 1px 0 rgba(variables.$foreground, 0.04);
+			0 1.5rem 3rem color-mix(in srgb, var(--color-background) 50%, transparent),
+			inset 0 1px 0 color-mix(in srgb, var(--color-foreground) 4%, transparent);
 		padding: 1.5rem;
 		width: min(100%, 56rem);
 	}
 
 	h1 {
-		color: variables.$foreground;
+		color: var(--color-foreground);
 		font-size: clamp(1.75rem, 3vw, 2.35rem);
 		font-weight: 800;
 		letter-spacing: -0.03em;
@@ -95,7 +92,7 @@ const impressumPageUrl = new URL("/impressum", Astro.site ?? Astro.url).toString
 	}
 
 	h2 {
-		color: variables.$cyan;
+		color: var(--color-cyan);
 		font-size: 1.1rem;
 		font-weight: 700;
 		line-height: 1.3;
@@ -112,22 +109,20 @@ const impressumPageUrl = new URL("/impressum", Astro.site ?? Astro.url).toString
 	}
 
 	a {
-		color: variables.$cyan;
+		color: var(--color-cyan);
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.18em;
-
-		&:hover,
-		&:focus-visible {
-			color: variables.$purple;
-		}
+	}
+	a:hover,
+	a:focus-visible {
+		color: var(--color-purple);
 	}
 
-	@media (min-width: variables.$small-width) {
+	@media (min-width: 40rem) {
 		.legal-page {
 			padding: 3rem 1.5rem 4rem;
 		}
-
 		article {
 			padding: 2rem;
 		}

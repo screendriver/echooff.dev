@@ -24,9 +24,7 @@ const totalReactionCount =
 	</ul>
 )}
 
-<style lang="scss">
-	@use "../../../styles/variables";
-
+<style>
 	.webmention-reaction-list {
 		display: flex;
 		flex-wrap: wrap;
@@ -35,10 +33,10 @@ const totalReactionCount =
 	}
 
 	.webmention-reaction-list li {
-		border: 1px solid rgba(variables.$selection, 0.9);
+		border: 1px solid color-mix(in srgb, var(--color-selection) 90%, transparent);
 		border-radius: 9999px;
-		background-color: rgba(variables.$selection, 0.45);
-		color: variables.$yellow;
+		background-color: color-mix(in srgb, var(--color-selection) 45%, transparent);
+		color: var(--color-yellow);
 		font-size: 0.82rem;
 		padding: 0.35rem 0.7rem;
 	}

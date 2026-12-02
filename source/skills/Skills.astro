@@ -1,5 +1,6 @@
 ---
 import { icons } from "feather-icons";
+import SectionHeading from "../layouts/SectionHeading.astro";
 import Card from "./Card.astro";
 import TypeScriptIcon from "./icons/TypeScript.astro";
 import JavaScriptIcon from "./icons/JavaScript.astro";
@@ -10,12 +11,10 @@ import ElmIcon from "./icons/Elm.astro";
 ---
 
 <section>
-	<h2>
+	<SectionHeading>
 		Skills
-		<Fragment set:html={icons.award?.toSvg()} />
-	</h2>
-
-	<hr />
+		<Fragment slot="icon" set:html={icons.award?.toSvg()} />
+	</SectionHeading>
 
 	<ul>
 		<Card
@@ -74,45 +73,32 @@ import ElmIcon from "./icons/Elm.astro";
 	</ul>
 </section>
 
-<style lang="scss">
-	@use "../styles/variables";
-	@use "../styles/mixins";
-
+<style>
 	section {
 		padding: 1rem;
-
-		@media (min-width: variables.$large-width) {
+	}
+	@media (min-width: 64rem) {
+		section {
 			padding: 2.5rem;
 		}
 	}
-
-	h2 {
-		@include mixins.heading;
-
-		:global(svg) {
-			@include mixins.heading-icon;
-		}
-	}
-
-	hr {
-		@include mixins.divider;
-	}
-
 	ul {
-		color: variables.$foreground;
+		color: var(--color-foreground);
 		margin: auto;
 		display: grid;
 		max-width: 1024px;
 		grid-template-columns: 1fr;
 		justify-items: center;
 		gap: 1.25rem;
-
-		@media (min-width: variables.$small-width) {
+	}
+	@media (min-width: 40rem) {
+		ul {
 			grid-template-columns: repeat(2, 1fr);
 			padding: 1rem;
 		}
-
-		@media (min-width: variables.$large-width) {
+	}
+	@media (min-width: 64rem) {
+		ul {
 			grid-template-columns: repeat(3, 1fr);
 		}
 	}

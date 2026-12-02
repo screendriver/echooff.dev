@@ -10,12 +10,9 @@ const { webmentionReply } = Astro.props;
 
 {webmentionReply.content.isJust && <p class="webmention-reply-content">{webmentionReply.content.value}</p>}
 
-<style lang="scss">
-	@use "../../../styles/variables";
-	@use "sass:color";
-
+<style>
 	.webmention-reply-content {
-		color: color.mix(variables.$foreground, variables.$comment, $weight: 82%);
+		color: color-mix(in srgb, var(--color-foreground) 82%, var(--color-comment));
 		margin-top: 0.9rem;
 	}
 </style>

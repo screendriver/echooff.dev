@@ -1,59 +1,45 @@
 ---
 import { icons } from "feather-icons";
+import SectionHeading from "../layouts/SectionHeading.astro";
 import StatisticsData from "./StatisticsData.astro";
 ---
 
 <section>
-	<h2>
+	<SectionHeading>
 		Some Stats
-		<Fragment set:html={icons["bar-chart-2"]?.toSvg()} />
-	</h2>
-
-	<hr />
+		<Fragment slot="icon" set:html={icons["bar-chart-2"]?.toSvg()} />
+	</SectionHeading>
 
 	<dl>
 		<StatisticsData />
 	</dl>
 </section>
 
-<style lang="scss">
-	@use "../styles/variables";
-	@use "../styles/mixins";
-
+<style>
 	section {
-		background-color: variables.$selection;
+		background-color: var(--color-selection);
 		padding: 1rem;
-
-		@media (min-width: variables.$large-width) {
+	}
+	@media (min-width: 64rem) {
+		section {
 			padding: 2.5rem;
 		}
 	}
-
-	h2 {
-		@include mixins.heading;
-
-		:global(svg) {
-			@include mixins.heading-icon;
-		}
-	}
-
-	hr {
-		@include mixins.divider;
-	}
-
 	dl {
 		margin: auto;
 		display: grid;
-		max-width: variables.$large-width;
+		max-width: 64rem;
 		grid-template-columns: repeat(2, 1fr);
 		gap: 0.5rem;
-
-		@media (min-width: 640px) {
+	}
+	@media (min-width: 640px) {
+		dl {
 			gap: 1rem;
 			padding: 1rem;
 		}
-
-		@media (min-width: variables.$large-width) {
+	}
+	@media (min-width: 64rem) {
+		dl {
 			grid-template-columns: repeat(4, 1fr);
 		}
 	}

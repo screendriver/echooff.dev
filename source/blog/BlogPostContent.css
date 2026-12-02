@@ -1,7 +1,5 @@
-@use "../styles/variables";
-
 .blog-prose {
-	color: variables.$foreground;
+	color: var(--color-foreground);
 	max-width: 100%;
 }
 
@@ -18,7 +16,7 @@
 .blog-prose h4,
 .blog-prose h5,
 .blog-prose h6 {
-	color: variables.$purple;
+	color: var(--color-purple);
 	font-weight: 700;
 	margin-top: 1.75rem;
 	scroll-margin-top: 1.5rem;
@@ -33,7 +31,7 @@
 }
 
 .blog-heading-anchor-link {
-	color: variables.$comment;
+	color: var(--color-comment);
 	opacity: 0;
 	text-decoration: none;
 	transition:
@@ -52,14 +50,14 @@
 .blog-prose h4:target .blog-heading-anchor-link,
 .blog-prose h5:target .blog-heading-anchor-link,
 .blog-prose h6:target .blog-heading-anchor-link {
-	color: variables.$cyan;
+	color: var(--color-cyan);
 	opacity: 1;
 }
 
 .blog-prose p,
 .blog-prose li,
 .blog-prose blockquote {
-	color: variables.$foreground;
+	color: var(--color-foreground);
 	line-height: 1.72;
 }
 
@@ -79,9 +77,9 @@
 }
 
 .blog-prose a {
-	color: variables.$cyan;
+	color: var(--color-cyan);
 	text-decoration: underline;
-	text-decoration-color: rgba(variables.$cyan, 0.5);
+	text-decoration-color: color-mix(in srgb, var(--color-cyan) 50%, transparent);
 	text-underline-offset: 0.2rem;
 }
 
@@ -90,12 +88,12 @@
 }
 
 .blog-prose strong {
-	color: variables.$yellow;
+	color: var(--color-yellow);
 	font-weight: 700;
 }
 
 .blog-prose em {
-	color: variables.$pink;
+	color: var(--color-pink);
 }
 
 .blog-prose img {
@@ -106,21 +104,21 @@
 }
 
 .blog-prose blockquote {
-	border-left: 3px solid variables.$purple;
-	color: variables.$comment;
+	border-left: 3px solid var(--color-purple);
+	color: var(--color-comment);
 	padding-left: 1rem;
 }
 
 .blog-prose :not(pre) > code {
-	border: 1px solid rgba(variables.$selection, 0.9);
+	border: 1px solid color-mix(in srgb, var(--color-selection) 90%, transparent);
 	border-radius: 0.25rem;
-	background-color: rgba(variables.$selection, 0.55);
-	color: variables.$yellow;
+	background-color: color-mix(in srgb, var(--color-selection) 55%, transparent);
+	color: var(--color-yellow);
 	padding: 0.15rem 0.35rem;
 }
 
 .blog-prose pre {
-	border: 1px solid rgba(variables.$selection, 0.9);
+	border: 1px solid color-mix(in srgb, var(--color-selection) 90%, transparent);
 	border-radius: 0.5rem;
 	margin: 1.5rem 0;
 	overflow-x: auto;
@@ -136,6 +134,6 @@
 
 .blog-prose hr {
 	border: 0;
-	border-top: 1px solid rgba(variables.$selection, 0.8);
+	border-top: 1px solid color-mix(in srgb, var(--color-selection) 80%, transparent);
 	margin: 2rem 0;
 }

@@ -51,8 +51,10 @@ export default defineConfig({
 				ignored: ["**/target/**"]
 			}
 		},
-		css: {
-			devSourcemap: true
+		dev: {
+			sourcemap: {
+				css: true
+			}
 		},
 		build: {
 			manifest: true

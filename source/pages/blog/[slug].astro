@@ -7,7 +7,7 @@ import BlogArticleByline from "../../blog/BlogArticleByline.astro";
 import BlogBackLink from "../../blog/BlogBackLink.astro";
 import BlogPostContent from "../../blog/BlogPostContent.astro";
 import BlogPostContact from "../../blog/BlogPostContact.astro";
-import "../../blog/reactions/BlogPostReaction.scss";
+import "../../blog/reactions/BlogPostReaction.css";
 import { BlogPostReactionIsland } from "../../blog/reactions/BlogPostReactionIsland.tsx";
 import BlogPostMentions from "../../blog/mentions/BlogPostMentions.astro";
 import BlogShell from "../../blog/BlogShell.astro";
@@ -187,17 +187,22 @@ const blogPostUpdatedAt = of(blogPost.data.updatedAt);
 	<LocalizedDateTimeScript />
 </BlogShell>
 
-<style lang="scss">
-	@use "../../styles/variables";
-	@use "../../styles/mixins";
-
+<style>
 	.blog-post-article {
 		display: flex;
 		flex-direction: column;
 	}
 
 	.blog-post-article-header {
-		@include mixins.blog-shell-page-header-surface(1.5rem);
+		background:
+			linear-gradient(
+				var(--blog-header-gradient-direction),
+				color-mix(in srgb, var(--color-selection) 38%, transparent),
+				color-mix(in srgb, var(--color-background) 98%, transparent)
+			),
+			var(--color-background);
+		border-bottom: 1px solid var(--color-selection);
+		padding: 1.5rem 1.5rem 2rem;
 		display: flex;
 		flex-direction: column;
 		gap: 1.25rem;
@@ -226,7 +231,7 @@ const blogPostUpdatedAt = of(blogPost.data.updatedAt);
 	}
 
 	.blog-post-article-avatar-image {
-		border: 4px solid variables.$comment;
+		border: 4px solid var(--color-comment);
 		border-radius: 9999px;
 		display: block;
 		height: 4.5rem;
@@ -253,8 +258,8 @@ const blogPostUpdatedAt = of(blogPost.data.updatedAt);
 	}
 
 	.blog-post-mentions-loading {
-		border-top: 1px solid rgba(variables.$selection, 0.8);
-		color: rgba(variables.$foreground, 0.62);
+		border-top: 1px solid color-mix(in srgb, var(--color-selection) 80%, transparent);
+		color: color-mix(in srgb, var(--color-foreground) 62%, transparent);
 		margin-top: 1rem;
 		padding-top: 1.5rem;
 	}
@@ -264,7 +269,7 @@ const blogPostUpdatedAt = of(blogPost.data.updatedAt);
 	}
 
 	.blog-post-article-metadata {
-		color: rgba(variables.$foreground, 0.46);
+		color: color-mix(in srgb, var(--color-foreground) 46%, transparent);
 		font-size: 0;
 		margin: 0;
 	}
@@ -279,7 +284,7 @@ const blogPostUpdatedAt = of(blogPost.data.updatedAt);
 	}
 
 	.blog-post-article-metadata-item:not(:last-child)::after {
-		color: rgba(variables.$foreground, 0.3);
+		color: color-mix(in srgb, var(--color-foreground) 30%, transparent);
 		content: " · ";
 	}
 
@@ -288,7 +293,7 @@ const blogPostUpdatedAt = of(blogPost.data.updatedAt);
 	}
 
 	h1 {
-		color: variables.$foreground;
+		color: var(--color-foreground);
 		font-size: clamp(1.75rem, 3vw, 2.35rem);
 		font-weight: 800;
 		letter-spacing: -0.04em;
@@ -304,56 +309,47 @@ const blogPostUpdatedAt = of(blogPost.data.updatedAt);
 		font-weight: 400;
 	}
 
-	@media (min-width: variables.$small-width) {
+	@media (min-width: 40rem) {
 		.blog-post-article-header {
-			@include mixins.blog-shell-page-header-surface(2rem);
+			padding-left: 2rem;
+			padding-right: 2rem;
 			padding-bottom: 1.25rem;
 		}
-
 		.blog-post-article-author-row {
 			gap: 1rem;
 		}
-
 		.blog-post-article-avatar-image {
 			height: 4.75rem;
 			width: 4.75rem;
 		}
-
 		.blog-post-article-body {
 			padding-left: 2rem;
 			padding-right: 2rem;
 		}
 	}
-
-	@media (max-width: calc(variables.$small-width - 0.02rem)) {
+	@media (max-width: 39.98rem) {
 		.blog-post-article-header {
 			gap: 1rem;
 		}
-
 		.blog-post-article-heading-group {
 			gap: 0.85rem;
 		}
-
 		.blog-post-article-author-row {
 			align-items: center;
 			display: grid;
 			gap: 0.55rem 0.75rem;
 			grid-template-columns: auto 1fr;
 		}
-
 		.blog-post-article-avatar-image {
 			height: 3.5rem;
 			width: 3.5rem;
 		}
-
 		.blog-post-article-author-copy {
 			display: contents;
 		}
-
 		.blog-post-article-metadata {
-			grid-column: 1 / -1;
+			grid-column: 1/-1;
 		}
-
 		.blog-post-article-metadata {
 			align-items: baseline;
 			column-gap: 0.5rem;
@@ -362,17 +358,14 @@ const blogPostUpdatedAt = of(blogPost.data.updatedAt);
 			flex-wrap: wrap;
 			row-gap: 0.2rem;
 		}
-
 		.blog-post-article-metadata-item {
 			display: block;
 			font-size: inherit;
 			white-space: nowrap;
 		}
-
 		.blog-post-article-metadata-item:not(:last-child)::after {
 			content: none;
 		}
-
 		.blog-post-article-metadata-with-update .blog-post-article-date-metadata-item {
 			flex-basis: 100%;
 		}

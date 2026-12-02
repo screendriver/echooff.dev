@@ -44,32 +44,30 @@ const isHomePage = currentPathname === "/";
 	</ul>
 </nav>
 
-<style lang="scss" is:global>
-	@use "../styles/variables";
-
+<style is:global>
 	.navigation-icon {
 		width: 1.25rem;
 		height: 1.25rem;
-
-		@media (min-width: variables.$small-width) {
+	}
+	@media (min-width: 40rem) {
+		.navigation-icon {
 			width: 1.5rem;
 			height: 1.5rem;
 		}
-
-		@media (min-width: variables.$medium-width) {
+	}
+	@media (min-width: 48rem) {
+		.navigation-icon {
 			width: 2rem;
 			height: 2rem;
 		}
 	}
 </style>
 
-<style lang="scss">
-	@use "../styles/variables";
-
+<style>
 	nav {
-		background-image: linear-gradient(to bottom, variables.$selection, variables.$background);
-		border-bottom: 1px solid variables.$purple;
-		color: variables.$foreground;
+		background-image: linear-gradient(to bottom, var(--color-selection), var(--color-background));
+		border-bottom: 1px solid var(--color-purple);
+		color: var(--color-foreground);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -98,7 +96,7 @@ const isHomePage = currentPathname === "/";
 
 	.home-link[aria-current="page"],
 	.site-link[aria-current="page"] {
-		color: variables.$purple;
+		color: var(--color-purple);
 		opacity: 1;
 	}
 
@@ -111,7 +109,7 @@ const isHomePage = currentPathname === "/";
 	.home-link:focus-visible,
 	.site-link:hover,
 	.site-link:focus-visible {
-		color: variables.$cyan;
+		color: var(--color-cyan);
 		opacity: 1;
 	}
 

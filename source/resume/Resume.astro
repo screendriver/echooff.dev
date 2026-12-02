@@ -1,6 +1,7 @@
 ---
 import { isErr } from "true-myth/result";
 import { icons } from "feather-icons";
+import SectionHeading from "../layouts/SectionHeading.astro";
 import { parseResumeData } from "./resume-data.js";
 import resumeDate from "./resumeData.json";
 import ResumeTimelineItem from "./ResumeTimelineItem.astro";
@@ -15,12 +16,10 @@ const resume = parsedResumeResult.value;
 ---
 
 <section>
-	<h2>
+	<SectionHeading>
 		Resume
-		<Fragment set:html={icons["file-text"]?.toSvg()} />
-	</h2>
-
-	<hr />
+		<Fragment slot="icon" set:html={icons["file-text"]?.toSvg()} />
+	</SectionHeading>
 
 	<ol class="resume-timeline">
 		{resume.map((resumeJob) => (
@@ -29,37 +28,23 @@ const resume = parsedResumeResult.value;
 	</ol>
 </section>
 
-<style lang="scss">
-	@use "../styles/variables";
-	@use "../styles/mixins";
-
+<style>
 	section {
 		padding: 1rem;
-
-		@media (min-width: variables.$large-width) {
+	}
+	@media (min-width: 64rem) {
+		section {
 			padding: 2.5rem;
 		}
 	}
-
-	section > h2 {
-		@include mixins.heading;
-
-		:global(svg) {
-			@include mixins.heading-icon;
-		}
-	}
-
-	hr {
-		@include mixins.divider;
-	}
-
 	.resume-timeline {
 		margin: 0 auto;
 		padding-left: 0;
 		list-style: none;
 		width: 80%;
-
-		@media (min-width: 640px) {
+	}
+	@media (min-width: 640px) {
+		.resume-timeline {
 			padding-top: 1rem;
 		}
 	}

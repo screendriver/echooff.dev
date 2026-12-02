@@ -19,18 +19,16 @@ const { hackerNewsSectionModel } = Astro.props;
 	<HackerNewsMentionsList hackerNewsSectionModel={hackerNewsSectionModel} />
 </section>
 
-<style lang="scss">
-	@use "../../../styles/variables";
-
+<style>
 	.hacker-news-section {
-		border-top: 1px solid rgba(variables.$selection, 0.8);
+		border-top: 1px solid color-mix(in srgb, var(--color-selection) 80%, transparent);
 		margin-top: 2rem;
 		padding-top: 1.5rem;
 	}
 
 	.hacker-news-section h2 {
 		align-items: center;
-		color: variables.$foreground;
+		color: var(--color-foreground);
 		display: flex;
 		flex-wrap: nowrap;
 		gap: 0.55rem;

@@ -55,11 +55,9 @@ const { paginationModel } = Astro.props;
 	</nav>
 )}
 
-<style lang="scss">
-	@use "../styles/variables";
-
+<style>
 	.blog-pagination-navigation {
-		border-top: 1px solid rgba(variables.$selection, 0.8);
+		border-top: 1px solid color-mix(in srgb, var(--color-selection) 80%, transparent);
 		display: flex;
 		flex-direction: column;
 		gap: 0.9rem;
@@ -74,12 +72,12 @@ const { paginationModel } = Astro.props;
 	}
 
 	.blog-pagination-navigation-page-count {
-		color: variables.$foreground;
+		color: var(--color-foreground);
 		font-size: 0.9rem;
 	}
 
 	.blog-pagination-navigation-results {
-		color: rgba(variables.$foreground, 0.52);
+		color: color-mix(in srgb, var(--color-foreground) 52%, transparent);
 		font-size: 0.8rem;
 	}
 
@@ -93,7 +91,7 @@ const { paginationModel } = Astro.props;
 
 	.blog-pagination-navigation-link,
 	.blog-pagination-navigation-page-link {
-		color: variables.$cyan;
+		color: var(--color-cyan);
 		text-decoration: none;
 	}
 
@@ -101,14 +99,14 @@ const { paginationModel } = Astro.props;
 	.blog-pagination-navigation-link:focus-visible,
 	.blog-pagination-navigation-page-link:hover,
 	.blog-pagination-navigation-page-link:focus-visible {
-		color: variables.$pink;
+		color: var(--color-pink);
 		text-decoration: underline;
-		text-decoration-color: rgba(variables.$pink, 0.55);
+		text-decoration-color: color-mix(in srgb, var(--color-pink) 55%, transparent);
 		text-underline-offset: 0.18rem;
 	}
 
 	.blog-pagination-navigation-link.is-disabled {
-		color: rgba(variables.$foreground, 0.3);
+		color: color-mix(in srgb, var(--color-foreground) 30%, transparent);
 		text-decoration: none;
 	}
 
@@ -122,7 +120,7 @@ const { paginationModel } = Astro.props;
 	}
 
 	.blog-pagination-navigation-page-link {
-		border: 1px solid rgba(variables.$selection, 0.95);
+		border: 1px solid color-mix(in srgb, var(--color-selection) 95%, transparent);
 		border-radius: 0.35rem;
 		display: inline-flex;
 		min-width: 2rem;
@@ -131,31 +129,26 @@ const { paginationModel } = Astro.props;
 	}
 
 	.blog-pagination-navigation-page-link.is-current {
-		background-color: rgba(variables.$selection, 0.95);
-		color: variables.$yellow;
+		background-color: color-mix(in srgb, var(--color-selection) 95%, transparent);
+		color: var(--color-yellow);
 		text-decoration: none;
 	}
 
-	@media (max-width: variables.$small-width) {
+	@media (max-width: 40rem) {
 		.blog-pagination-navigation-links {
 			align-items: stretch;
 			display: grid;
 			gap: 0.9rem;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			grid-template-areas:
-				"pages pages"
-				"previous next";
+			grid-template-areas: "pages pages" "previous next";
 		}
-
 		.blog-pagination-navigation-page-list {
 			grid-area: pages;
 			justify-content: center;
 		}
-
 		.blog-pagination-navigation-links > :first-child {
 			grid-area: previous;
 		}
-
 		.blog-pagination-navigation-links > :last-child {
 			grid-area: next;
 			justify-self: end;

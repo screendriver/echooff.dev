@@ -78,37 +78,34 @@ const searchDescription = "Search all published echooff.dev blog posts.";
 	}
 </script>
 
-<style lang="scss">
-	@use "../../styles/variables";
-
+<style>
 	.blog-search-page {
 		padding: 1.5rem;
 	}
 
 	.blog-search-pagefind {
-		--pf-background: #{variables.$background};
-		--pf-border: #{variables.$selection};
-		--pf-border-focus: #{variables.$cyan};
+		--pf-background: var(--color-background);
+		--pf-border: var(--color-selection);
+		--pf-border-focus: var(--color-cyan);
 		--pf-border-radius: 0.375rem;
-		--pf-error-bg: #{variables.$background};
-		--pf-error-border: #{variables.$red};
-		--pf-error-text: #{variables.$red};
+		--pf-error-bg: var(--color-background);
+		--pf-error-border: var(--color-red);
+		--pf-error-text: var(--color-red);
 		--pf-font: "JetBrains Mono", sans-serif;
-		--pf-hover: #{variables.$selection};
+		--pf-hover: var(--color-selection);
 		--pf-input-font-size: 1rem;
 		--pf-input-height: 3rem;
-		--pf-mark: #{variables.$yellow};
-		--pf-outline-focus: #{variables.$cyan};
+		--pf-mark: var(--color-yellow);
+		--pf-outline-focus: var(--color-cyan);
 		--pf-result-excerpt-font-size: 0.9rem;
 		--pf-result-title-font-size: 1rem;
 		--pf-results-gap: 1rem;
-		--pf-skeleton: #{variables.$selection};
-		--pf-skeleton-shine: #{variables.$current-line};
+		--pf-skeleton: var(--color-selection);
+		--pf-skeleton-shine: var(--color-current-line);
 		--pf-summary-font-size: 0.85rem;
-		--pf-text: #{variables.$foreground};
-		--pf-text-muted: #{rgba(variables.$foreground, 0.68)};
-		--pf-text-secondary: #{rgba(variables.$foreground, 0.74)};
-
+		--pf-text: var(--color-foreground);
+		--pf-text-muted: color-mix(in srgb, var(--color-foreground) 68%, transparent);
+		--pf-text-secondary: color-mix(in srgb, var(--color-foreground) 74%, transparent);
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
@@ -120,15 +117,15 @@ const searchDescription = "Search all published echooff.dev blog posts.";
 	}
 
 	.blog-search-development-message {
-		color: variables.$comment;
+		color: var(--color-comment);
 		line-height: 1.7;
 	}
 
 	.blog-search-development-message code {
-		color: variables.$yellow;
+		color: var(--color-yellow);
 	}
 
-	@media (min-width: variables.$small-width) {
+	@media (min-width: 40rem) {
 		.blog-search-page {
 			padding: 2rem;
 		}

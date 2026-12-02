@@ -1,16 +1,15 @@
 ---
 import { icons } from "feather-icons";
 import { Image } from "astro:assets";
+import SectionHeading from "../layouts/SectionHeading.astro";
 import aboutImage from "../assets/images/about.jpg";
 ---
 
 <section>
-	<h2>
+	<SectionHeading>
 		About
-		<Fragment set:html={icons.info?.toSvg()} />
-	</h2>
-
-	<hr />
+		<Fragment slot="icon" set:html={icons.info?.toSvg()} />
+	</SectionHeading>
 
 	<article>
 		<p>
@@ -32,29 +31,15 @@ import aboutImage from "../assets/images/about.jpg";
 	</article>
 </section>
 
-<style lang="scss">
-	@use "../styles/variables";
-	@use "../styles/mixins";
-
+<style>
 	section {
-		background-color: variables.$selection;
+		background-color: var(--color-selection);
 		padding: 1rem;
-
-		@media (min-width: variables.$large-width) {
+	}
+	@media (min-width: 64rem) {
+		section {
 			padding: 2rem 2.5rem;
 		}
-	}
-
-	h2 {
-		@include mixins.heading;
-
-		:global(svg) {
-			@include mixins.heading-icon;
-		}
-	}
-
-	hr {
-		@include mixins.divider;
 	}
 
 	article {
@@ -63,23 +48,26 @@ import aboutImage from "../assets/images/about.jpg";
 		align-items: center;
 		text-align: justify;
 		gap: 0;
-
-		@media (min-width: variables.$small-width) {
+	}
+	@media (min-width: 40rem) {
+		article {
 			padding: 1rem;
 		}
-
-		@media (min-width: variables.$large-width) {
+	}
+	@media (min-width: 64rem) {
+		article {
 			display: grid;
 			grid-template-columns: minmax(0, 38rem) auto;
 			column-gap: 1.75rem;
 			align-items: center;
 			justify-content: center;
-			max-width: variables.$large-width;
+			max-width: 64rem;
 			margin: auto;
 			padding: 0.75rem 1.75rem 1.25rem;
 		}
-
-		@media (min-width: variables.$extra-large-width) {
+	}
+	@media (min-width: 80rem) {
+		article {
 			padding-left: 2.75rem;
 			padding-right: 2.75rem;
 		}
@@ -87,8 +75,9 @@ import aboutImage from "../assets/images/about.jpg";
 
 	p {
 		margin: auto;
-
-		@media (min-width: variables.$large-width) {
+	}
+	@media (min-width: 64rem) {
+		p {
 			text-align: left;
 			width: 100%;
 		}
@@ -100,8 +89,9 @@ import aboutImage from "../assets/images/about.jpg";
 		display: block;
 		text-align: center;
 		text-transform: uppercase;
-
-		@media (min-width: variables.$large-width) {
+	}
+	@media (min-width: 64rem) {
+		strong {
 			text-align: left;
 		}
 	}
@@ -109,12 +99,14 @@ import aboutImage from "../assets/images/about.jpg";
 	figure {
 		margin-top: 1.75rem;
 		margin-bottom: 1.5rem;
-
-		@media (min-width: variables.$medium-width) {
+	}
+	@media (min-width: 48rem) {
+		figure {
 			margin-bottom: 0.75rem;
 		}
-
-		@media (min-width: variables.$large-width) {
+	}
+	@media (min-width: 64rem) {
+		figure {
 			grid-column: 2;
 			grid-row: 1 / span 3;
 			margin-top: 0;
@@ -123,14 +115,15 @@ import aboutImage from "../assets/images/about.jpg";
 	}
 
 	.about-image {
-		border-color: variables.$comment;
+		border-color: var(--color-comment);
 		height: 10rem;
 		width: 10rem;
 		border-radius: 9999px;
 		border-width: 4px;
 		border-style: solid;
-
-		@media (min-width: variables.$large-width) {
+	}
+	@media (min-width: 64rem) {
+		.about-image {
 			height: 9rem;
 			width: 9rem;
 		}

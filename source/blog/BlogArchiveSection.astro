@@ -10,14 +10,12 @@ const { label } = Astro.props;
 	<slot />
 </section>
 
-<style lang="scss">
-	@use "../styles/variables";
-
+<style>
 	.blog-archive-section {
 		padding: 1.5rem 1.5rem 1.75rem;
 	}
 
-	@media (min-width: variables.$small-width) {
+	@media (min-width: 40rem) {
 		.blog-archive-section {
 			padding-left: 2rem;
 			padding-right: 2rem;

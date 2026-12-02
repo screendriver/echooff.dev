@@ -19,16 +19,14 @@ const { webmentionSectionModel } = Astro.props;
 	<WebmentionsReplyList webmentionSectionModel={webmentionSectionModel} />
 </section>
 
-<style lang="scss">
-	@use "../../../styles/variables";
-
+<style>
 	.webmentions-section {
-		border-top: 1px solid rgba(variables.$selection, 0.8);
+		border-top: 1px solid color-mix(in srgb, var(--color-selection) 80%, transparent);
 		margin-top: 1rem;
 		padding-top: 1.5rem;
 	}
 
 	.webmentions-header h2 {
-		color: variables.$foreground;
+		color: var(--color-foreground);
 	}
 </style>

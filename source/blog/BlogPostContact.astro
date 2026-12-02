@@ -19,26 +19,24 @@ const blogPostContactMailtoUrl = createBlogPostContactMailtoUrl(articleTitle, ar
 	</a>
 </p>
 
-<style lang="scss">
-	@use "../styles/variables";
-
+<style>
 	.blog-post-contact {
-		color: rgba(variables.$foreground, 0.72);
+		color: color-mix(in srgb, var(--color-foreground) 72%, transparent);
 		font-size: 0.95rem;
 		margin: 0.75rem 0 0;
 		padding: 0;
 	}
 
 	.blog-post-contact a {
-		color: variables.$cyan;
+		color: var(--color-cyan);
 		text-decoration: underline;
-		text-decoration-color: rgba(variables.$cyan, 0.55);
+		text-decoration-color: color-mix(in srgb, var(--color-cyan) 55%, transparent);
 		text-underline-offset: 0.2rem;
 	}
 
 	.blog-post-contact a:hover,
 	.blog-post-contact a:focus-visible {
-		color: variables.$pink;
-		text-decoration-color: rgba(variables.$pink, 0.55);
+		color: var(--color-pink);
+		text-decoration-color: color-mix(in srgb, var(--color-pink) 55%, transparent);
 	}
 </style>
