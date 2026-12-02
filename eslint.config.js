@@ -64,7 +64,17 @@ export default [
 			...javaScriptAndTypeScriptBaseConfig.rules,
 
 			"@cspell/spellchecker": "off",
-			"@stylistic/array-bracket-spacing": ["error", "never"],
+			"@stylistic/list-style": [
+				"error",
+				{
+					singleLine: { spacing: "never" },
+					overrides: {
+						"[]": { empty: "never", singleLine: { spacing: "never" } },
+						"{}": { singleLine: { spacing: "always" } },
+						TSTupleType: { singleLine: { spacing: "never" } }
+					}
+				}
+			],
 			"@stylistic/no-extra-parens": "off",
 			"@stylistic/quotes": ["error", "double", { avoidEscape: true }],
 			"@stylistic/no-tabs": "off",
