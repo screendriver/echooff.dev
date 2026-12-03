@@ -29,7 +29,8 @@
 			"groupName": "Node.js",
 			"groupSlug": "nodejs",
 			"matchPackageNames": ["node"],
-			"automerge": false
+			"automerge": false,
+			"minimumReleaseAge": null
 		}
 	],
 	"customManagers": [
