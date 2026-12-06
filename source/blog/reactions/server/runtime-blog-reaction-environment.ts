@@ -1,4 +1,4 @@
-import { isDirectInstanceOf, isUndefined } from "@sindresorhus/is";
+import { isUndefined } from "@sindresorhus/is";
 import { type } from "arktype";
 import { tryOrElse, type Task } from "true-myth/task";
 import {
@@ -22,7 +22,7 @@ function normalizeRuntimeBlogReactionEnvironmentError(): Error {
 function parseBlogReactionHmacSecretFilePath(secretFilePathInput: unknown): BlogReactionHmacSecretFilePath {
 	const secretFilePath = blogReactionHmacSecretFilePathSchema(secretFilePathInput);
 
-	if (isDirectInstanceOf(secretFilePath, type.errors)) {
+	if (secretFilePath instanceof type.errors) {
 		throw new TypeError("The blog reaction HMAC secret file path is invalid.");
 	}
 

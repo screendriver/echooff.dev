@@ -32,7 +32,7 @@ function parseInvalidRuntimeWebmentionApiUrl(): void {
 
 suite("hacker news API URL schema", function () {
 	test("does not allow booleans", function () {
-		const expectedErrorMessage = "must be a string (was boolean)";
+		const expectedErrorMessage = "must be a string";
 
 		assert.throws(assertInputSchemaValue.bind(undefined, hackerNewsApiUrlInputSchema, true), {
 			message: expectedErrorMessage
@@ -40,7 +40,7 @@ suite("hacker news API URL schema", function () {
 	});
 
 	test("does not allow numbers", function () {
-		const expectedErrorMessage = "must be a string (was a number)";
+		const expectedErrorMessage = "must be a string";
 
 		assert.throws(assertInputSchemaValue.bind(undefined, hackerNewsApiUrlInputSchema, 42), {
 			message: expectedErrorMessage
@@ -48,7 +48,7 @@ suite("hacker news API URL schema", function () {
 	});
 
 	test("does not allow empty strings", function () {
-		const expectedErrorMessage = 'must be a URL string (was "")';
+		const expectedErrorMessage = "must be a URL string";
 
 		assert.throws(assertInputSchemaValue.bind(undefined, hackerNewsApiUrlInputSchema, ""), {
 			message: expectedErrorMessage
@@ -56,7 +56,7 @@ suite("hacker news API URL schema", function () {
 	});
 
 	test("does not allow strings that are not a URL", function () {
-		const expectedErrorMessage = 'must be a URL string (was "foo")';
+		const expectedErrorMessage = "must be a URL string";
 
 		assert.throws(assertInputSchemaValue.bind(undefined, hackerNewsApiUrlInputSchema, "foo"), {
 			message: expectedErrorMessage
@@ -84,7 +84,7 @@ suite("hacker news API URL schema", function () {
 
 suite("webmention API URL schema", function () {
 	test("does not allow booleans", function () {
-		const expectedErrorMessage = "must be a string (was boolean)";
+		const expectedErrorMessage = "must be a string";
 
 		assert.throws(assertInputSchemaValue.bind(undefined, webmentionApiUrlInputSchema, true), {
 			message: expectedErrorMessage
@@ -92,7 +92,7 @@ suite("webmention API URL schema", function () {
 	});
 
 	test("does not allow numbers", function () {
-		const expectedErrorMessage = "must be a string (was a number)";
+		const expectedErrorMessage = "must be a string";
 
 		assert.throws(assertInputSchemaValue.bind(undefined, webmentionApiUrlInputSchema, 42), {
 			message: expectedErrorMessage
@@ -100,7 +100,7 @@ suite("webmention API URL schema", function () {
 	});
 
 	test("does not allow empty strings", function () {
-		const expectedErrorMessage = 'must be a URL string (was "")';
+		const expectedErrorMessage = "must be a URL string";
 
 		assert.throws(assertInputSchemaValue.bind(undefined, webmentionApiUrlInputSchema, ""), {
 			message: expectedErrorMessage
@@ -108,7 +108,7 @@ suite("webmention API URL schema", function () {
 	});
 
 	test("does not allow strings that are not a URL", function () {
-		const expectedErrorMessage = 'must be a URL string (was "foo")';
+		const expectedErrorMessage = "must be a URL string";
 
 		assert.throws(assertInputSchemaValue.bind(undefined, webmentionApiUrlInputSchema, "foo"), {
 			message: expectedErrorMessage
@@ -151,7 +151,7 @@ suite("parseRuntimeHackerNewsApiUrl()", function () {
 	});
 
 	test("rejects invalid runtime Hacker News API URLs", function () {
-		const expectedErrorMessage = 'HACKER_NEWS_API_URL must be a URL string (was "not a url")';
+		const expectedErrorMessage = "HACKER_NEWS_API_URL must be a URL string";
 
 		assert.throws(parseInvalidRuntimeHackerNewsApiUrl, { message: expectedErrorMessage });
 	});
@@ -176,7 +176,7 @@ suite("parseRuntimeWebmentionApiUrl()", function () {
 	});
 
 	test("rejects invalid runtime Webmention API URLs", function () {
-		const expectedErrorMessage = 'WEBMENTION_API_URL must be a URL string (was "not a url")';
+		const expectedErrorMessage = "WEBMENTION_API_URL must be a URL string";
 
 		assert.throws(parseInvalidRuntimeWebmentionApiUrl, { message: expectedErrorMessage });
 	});

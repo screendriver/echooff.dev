@@ -40,7 +40,7 @@ suite("webmention response schema", function () {
 	});
 
 	test("rejects an invalid payload", function () {
-		const expectedErrorMessage = "children[0].author.name must be a string (was a number)";
+		const expectedErrorMessage = "children[0].author.name must be a string";
 
 		assert.throws(assertInvalidWebmentionResponse, { message: expectedErrorMessage });
 	});

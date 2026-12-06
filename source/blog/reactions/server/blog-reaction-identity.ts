@@ -1,6 +1,5 @@
 import { randomBytes } from "node:crypto";
 import type { Buffer } from "node:buffer";
-import { isDirectInstanceOf } from "@sindresorhus/is";
 import { type } from "arktype";
 import { just, nothing, type Maybe } from "true-myth/maybe";
 import { err, ok, type Result } from "true-myth/result";
@@ -39,7 +38,7 @@ export function parseAnonymousReactorIdentifier(
 		Just(cookieValue) {
 			const parsedAnonymousReactorIdentifier = anonymousReactorIdentifierSchema(cookieValue);
 
-			if (isDirectInstanceOf(parsedAnonymousReactorIdentifier, type.errors)) {
+			if (parsedAnonymousReactorIdentifier instanceof type.errors) {
 				return err({
 					kind: "malformed_anonymous_reactor_identifier"
 				});

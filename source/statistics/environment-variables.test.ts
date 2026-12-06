@@ -17,7 +17,7 @@ function assertInputSchemaValue(inputSchema: InputAssertionSchema, input: unknow
 
 suite("gitHub base URL schema", function () {
 	test("does not allow booleans", function () {
-		const expectedErrorMessage = "must be a string (was boolean)";
+		const expectedErrorMessage = "must be a string";
 
 		assert.throws(assertInputSchemaValue.bind(undefined, gitHubBaseUrlInputSchema, true), {
 			message: expectedErrorMessage
@@ -25,7 +25,7 @@ suite("gitHub base URL schema", function () {
 	});
 
 	test("does not allow numbers", function () {
-		const expectedErrorMessage = "must be a string (was a number)";
+		const expectedErrorMessage = "must be a string";
 
 		assert.throws(assertInputSchemaValue.bind(undefined, gitHubBaseUrlInputSchema, 42), {
 			message: expectedErrorMessage
@@ -33,7 +33,7 @@ suite("gitHub base URL schema", function () {
 	});
 
 	test("does not allow empty strings", function () {
-		const expectedErrorMessage = 'must be a URL string (was "")';
+		const expectedErrorMessage = "must be a URL string";
 
 		assert.throws(assertInputSchemaValue.bind(undefined, gitHubBaseUrlInputSchema, ""), {
 			message: expectedErrorMessage
@@ -41,7 +41,7 @@ suite("gitHub base URL schema", function () {
 	});
 
 	test("does not allow strings that are not an URL", function () {
-		const expectedErrorMessage = 'must be a URL string (was "foo")';
+		const expectedErrorMessage = "must be a URL string";
 
 		assert.throws(assertInputSchemaValue.bind(undefined, gitHubBaseUrlInputSchema, "foo"), {
 			message: expectedErrorMessage
@@ -67,7 +67,7 @@ suite("gitHub base URL schema", function () {
 
 suite("gitHub login schema", function () {
 	test("does not allow booleans", function () {
-		const expectedErrorMessage = "must be a string (was boolean)";
+		const expectedErrorMessage = "must be a string";
 
 		assert.throws(assertInputSchemaValue.bind(undefined, gitHubLoginInputSchema, true), {
 			message: expectedErrorMessage
@@ -75,7 +75,7 @@ suite("gitHub login schema", function () {
 	});
 
 	test("does not allow numbers", function () {
-		const expectedErrorMessage = "must be a string (was a number)";
+		const expectedErrorMessage = "must be a string";
 
 		assert.throws(assertInputSchemaValue.bind(undefined, gitHubLoginInputSchema, 42), {
 			message: expectedErrorMessage
@@ -107,7 +107,7 @@ suite("gitHub login schema", function () {
 
 suite("gitHub API token schema", function () {
 	test("does not allow booleans", function () {
-		const expectedErrorMessage = "must be a string (was boolean)";
+		const expectedErrorMessage = "must be a string";
 
 		assert.throws(assertInputSchemaValue.bind(undefined, gitHubApiTokenInputSchema, true), {
 			message: expectedErrorMessage
@@ -115,7 +115,7 @@ suite("gitHub API token schema", function () {
 	});
 
 	test("does not allow numbers", function () {
-		const expectedErrorMessage = "must be a string (was a number)";
+		const expectedErrorMessage = "must be a string";
 
 		assert.throws(assertInputSchemaValue.bind(undefined, gitHubApiTokenInputSchema, 42), {
 			message: expectedErrorMessage

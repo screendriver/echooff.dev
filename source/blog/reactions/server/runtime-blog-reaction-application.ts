@@ -1,4 +1,4 @@
-import { isDirectInstanceOf, isError } from "@sindresorhus/is";
+import { isError } from "@sindresorhus/is";
 import { type } from "arktype";
 import { just, nothing, type Maybe } from "true-myth/maybe";
 import { tryOrElse, type Task } from "true-myth/task";
@@ -35,8 +35,8 @@ function normalizeRuntimeBlogReactionApplicationError(error: unknown): Error {
 function parseRuntimeBlogReactionEnvironment(runtimeEnvironmentInput: unknown): BlogReactionRuntimeEnvironment {
 	const runtimeEnvironment = blogReactionRuntimeEnvironmentSchema(runtimeEnvironmentInput);
 
-	if (isDirectInstanceOf(runtimeEnvironment, type.errors)) {
-		throw new Error("The blog reaction runtime configuration is invalid.");
+	if (runtimeEnvironment instanceof type.errors) {
+		throw new TypeError("The blog reaction runtime configuration is invalid.");
 	}
 
 	return runtimeEnvironment;

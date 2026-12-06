@@ -33,7 +33,7 @@ suite("hacker news response schema", function () {
 	});
 
 	test("rejects an invalid payload", function () {
-		const expectedErrorMessage = "hits[0].objectID must be a string (was a number)";
+		const expectedErrorMessage = "hits[0].objectID must be a string";
 
 		assert.throws(assertInvalidHackerNewsResponse, { message: expectedErrorMessage });
 	});

@@ -84,7 +84,7 @@ suite("gitHub statistics schema", function () {
 		function actualAssertionOperation(): void {
 			gitHubStatisticsResponseSchema.assert(gitHubStatistics);
 		}
-		const expectedErrorMessage = "user.repositories.totalCount must be non-negative (was -42)";
+		const expectedErrorMessage = "user.repositories.totalCount must be non-negative";
 
 		assert.throws(actualAssertionOperation, { message: expectedErrorMessage });
 	});
@@ -101,7 +101,7 @@ suite("gitHub statistics schema", function () {
 		function actualAssertionOperation(): void {
 			gitHubStatisticsResponseSchema.assert(gitHubStatistics);
 		}
-		const expectedErrorMessage = "user.repositories.totalCount must be a number (was a string)";
+		const expectedErrorMessage = "user.repositories.totalCount must be a number";
 
 		assert.throws(actualAssertionOperation, { message: expectedErrorMessage });
 	});
@@ -133,7 +133,7 @@ suite("gitHub statistics schema", function () {
 		function actualAssertionOperation(): void {
 			gitHubStatisticsResponseSchema.assert(gitHubStatistics);
 		}
-		const expectedErrorMessage = "user.starredRepositories.totalCount must be non-negative (was -42)";
+		const expectedErrorMessage = "user.starredRepositories.totalCount must be non-negative";
 
 		assert.throws(actualAssertionOperation, { message: expectedErrorMessage });
 	});
@@ -150,7 +150,7 @@ suite("gitHub statistics schema", function () {
 		function actualAssertionOperation(): void {
 			gitHubStatisticsResponseSchema.assert(gitHubStatistics);
 		}
-		const expectedErrorMessage = "user.starredRepositories.totalCount must be a number (was a string)";
+		const expectedErrorMessage = "user.starredRepositories.totalCount must be a number";
 
 		assert.throws(actualAssertionOperation, { message: expectedErrorMessage });
 	});

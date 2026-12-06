@@ -1,6 +1,5 @@
 import { getCookie, setCookie } from "hono/cookie";
 import type { Context, Hono } from "hono";
-import { isDirectInstanceOf } from "@sindresorhus/is";
 import { type } from "arktype";
 import { match } from "ts-pattern";
 import { blogReactionCookieName } from "../blog/reactions/server/blog-reaction-http.ts";
@@ -50,7 +49,7 @@ function readValidatedPostSlug(context: Context): string | undefined {
 		slug: context.req.param("slug")
 	});
 
-	if (isDirectInstanceOf(parsedRouteParameters, type.errors)) {
+	if (parsedRouteParameters instanceof type.errors) {
 		return undefined;
 	}
 

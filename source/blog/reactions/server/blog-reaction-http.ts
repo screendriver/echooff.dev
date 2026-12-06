@@ -1,4 +1,4 @@
-import { isDirectInstanceOf, isError } from "@sindresorhus/is";
+import { isError } from "@sindresorhus/is";
 import { type } from "arktype";
 import { nothing, type Maybe } from "true-myth/maybe";
 import { err, ok, type Result } from "true-myth/result";
@@ -195,7 +195,7 @@ function createBlogReactionSuccessResponse(
 function parseBlogReactionRouteParameters(routeParameters: unknown): Result<BlogReactionRouteParameters, Unit> {
 	const parsedRouteParameters = blogReactionRouteParametersSchema(routeParameters);
 
-	if (isDirectInstanceOf(parsedRouteParameters, type.errors)) {
+	if (parsedRouteParameters instanceof type.errors) {
 		return err();
 	}
 
