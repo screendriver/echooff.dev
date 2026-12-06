@@ -28,6 +28,7 @@
 		"ts-pattern": "5.9.2"
 	},
 	"devDependencies": {
+		"@ark/aot": "3.0.4",
 		"@astrojs/check": "0.9.12",
 		"@astrojs/markdown-remark": "7.3.10",
 		"@astrojs/rss": "4.0.20",

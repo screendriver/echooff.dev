@@ -1,25 +1,17 @@
 import process from "node:process";
-import { URL } from "node:url";
 import { defineConfig } from "astro/config";
 import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
 import node from "@astrojs/node";
 import preact from "@astrojs/preact";
-import sitemap from "@astrojs/sitemap";
 import { Maybe } from "true-myth/maybe";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
+import { clientPrecompilePlugins, createBlogSitemap } from "./source/astro-plugins.js";
 import { buildHeadingAnchorLinkContent } from "./source/blog/heading-anchor-link-content.js";
 import { createDevelopmentServerProxy } from "./source/development-proxy.js";
 
 const developmentServerProxy = createDevelopmentServerProxy({
 	deterministicServerUrl: Maybe.of(process.env.DETERMINISTIC_SERVER_URL)
 });
-
-function shouldIncludePageInSitemap(absolutePageUrl) {
-	const parsedPageUrl = new URL(absolutePageUrl);
-	const pagePathname = parsedPageUrl.pathname;
-
-	return pagePathname !== "/blog/search";
-}
 
 export default defineConfig({
 	srcDir: "source",
@@ -40,9 +32,7 @@ export default defineConfig({
 	},
 	integrations: [
 		preact(),
-		sitemap({
-			filter: shouldIncludePageInSitemap
-		})
+		createBlogSitemap()
 	],
 	vite: {
 		server: {
@@ -51,6 +41,7 @@ export default defineConfig({
 				ignored: ["**/target/**"]
 			}
 		},
+		plugins: clientPrecompilePlugins,
 		dev: {
 			sourcemap: {
 				css: true

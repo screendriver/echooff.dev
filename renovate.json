@@ -11,6 +11,11 @@
 			"enabled": false
 		},
 		{
+			"groupName": "ArkType",
+			"groupSlug": "arktype",
+			"matchPackageNames": ["arktype", "@ark/aot"]
+		},
+		{
 			"groupName": "Astro dependencies",
 			"groupSlug": "astro-dependencies",
 			"matchPackageNames": ["@astrojs/*", "astro", "astro-*", "*-astro"]
