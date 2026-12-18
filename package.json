@@ -16,7 +16,7 @@
 		"@sentry/browser": "11.27.0",
 		"@sentry/node": "11.27.0",
 		"@sindresorhus/is": "8.1.0",
-		"arktype": "3.0.6",
+		"arktype": "3.0.7",
 		"astro": "7.5.1",
 		"better-sqlite3": "13.2.0",
 		"date-fns": "4.4.0",
@@ -28,7 +28,7 @@
 		"ts-pattern": "5.9.2"
 	},
 	"devDependencies": {
-		"@ark/aot": "3.0.6",
+		"@ark/aot": "3.0.7",
 		"@astrojs/check": "0.9.12",
 		"@astrojs/markdown-remark": "7.4.0",
 		"@astrojs/rss": "4.0.20",
