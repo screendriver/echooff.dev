@@ -17,7 +17,7 @@ export function createDeterministicServerApplication(): Hono {
 		"/webmention-avatar.svg",
 		serveStatic({
 			onFound(_servedPathname, context) {
-				context.header("content-type", "image/svg+xml");
+				context.header("content-type", "image/svg+xml; charset=utf-8");
 			},
 			root: "./source/deterministic-server/assets",
 			path: "webmention-avatar.svg"
