@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="486" aria-labelledby="title desc" viewBox="0 0 640 486">
+  <title>Debouncing and throttling with a 300 ms interval</title>
+  <desc>
+    Three timelines share the same time axis. Events arrive at 0, 100, 200 and 700 milliseconds. Trailing-edge debounce executes at 500 and 1000 milliseconds. A throttle with leading and trailing execution executes at 0, 300 and 700 milliseconds. Timers are assumed to run on time.
+  </desc>
+  <rect width="640" height="486" fill="#f8fafc" rx="16"/>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+    <text x="24" y="35" fill="#475569" font-size="23">Interval: 300 ms</text>
+    <g fill="#0f172a" font-size="28" font-weight="700">
+      <text x="24" y="77">Incoming events</text>
+      <text x="24" y="176">Debounce<tspan fill="#475569" font-size="23" font-weight="400"> · trailing edge</tspan></text>
+      <text x="24" y="302">Throttle<tspan fill="#475569" font-size="23" font-weight="400"> · leading + trailing</tspan></text>
+    </g>
+    <g stroke="#cbd5e1" stroke-dasharray="3 4" stroke-width="1.5">
+      <path d="M44 93v50m55.2-50v50m55.2-50v50m55.2-50v50m55.2-50v50M320 93v50m55.2-50v50m55.2-50v50m55.2-50v50m55.2-50v50M596 93v50M44 194v75m55.2-75v75m55.2-75v75m55.2-75v75m55.2-75v75m55.2-75v75m55.2-75v75m55.2-75v75m55.2-75v75m55.2-75v75m55.2-75v75M44 320v100m55.2-100v100m55.2-100v100m55.2-100v100m55.2-100v100M320 320v100m55.2-100v100m55.2-100v100m55.2-100v100m55.2-100v100M596 320v100"/>
+    </g>
+    <path stroke="#94a3b8" stroke-width="2" d="M44 125h552M44 251h552M44 377h552"/>
+    <g fill="#475569" stroke="#475569" stroke-width="3">
+      <path d="M44 110v15m55.2-15v15m55.2-15v15m276-15v15"/>
+      <circle cx="44" cy="110" r="6"/>
+      <circle cx="99.2" cy="110" r="6"/>
+      <circle cx="154.4" cy="110" r="6"/>
+      <circle cx="430.4" cy="110" r="6"/>
+    </g>
+    <g fill="#065f46" stroke="#059669" stroke-width="2">
+      <path fill="none" stroke-dasharray="4 3" d="M154.4 213v12m0-6H320m0-6v12m110.4-12v12m0-6H596m0-6v12"/>
+      <g stroke="none" font-size="22" text-anchor="middle">
+        <text x="237.2" y="208">300 ms</text>
+        <text x="513.2" y="208">300 ms</text>
+      </g>
+    </g>
+    <g fill="#059669" stroke="#059669" stroke-width="3">
+      <path d="M320 236v15m276-15v15"/>
+      <circle cx="320" cy="236" r="7"/>
+      <circle cx="596" cy="236" r="7"/>
+    </g>
+    <g fill="#1d4ed8" stroke="#2563eb" stroke-width="2">
+      <path fill="none" d="M44 339v12m0-6h165.6m0-6v12"/>
+      <text x="126.8" y="334" stroke="none" font-size="22" text-anchor="middle">300 ms</text>
+    </g>
+    <g fill="#2563eb" stroke="#2563eb" stroke-width="3">
+      <path d="M44 362v15m165.6-15v15m220.8-15v15"/>
+      <circle cx="44" cy="362" r="7"/>
+      <circle cx="209.6" cy="362" r="7"/>
+      <circle cx="430.4" cy="362" r="7"/>
+    </g>
+    <path stroke="#64748b" stroke-width="1.5" d="M44 420h552m-552 0v8m55.2-8v8m55.2-8v8m55.2-8v8m55.2-8v8m55.2-8v8m55.2-8v8m55.2-8v8m55.2-8v8m55.2-8v8m55.2-8v8"/>
+    <g fill="#475569" font-size="21" text-anchor="middle">
+      <text x="44" y="449">0</text>
+      <text x="99.2" y="449">100</text>
+      <text x="154.4" y="449">200</text>
+      <text x="209.6" y="449">300</text>
+      <text x="320" y="449">500</text>
+      <text x="430.4" y="449">700</text>
+      <text x="596" y="449">1000</text>
+      <text x="320" y="476" font-size="22">Time (ms)</text>
+    </g>
+  </g>
+</svg>
