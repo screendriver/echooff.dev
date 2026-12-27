@@ -52,7 +52,7 @@
 		"@types/mocha": "10.0.10",
 		"@types/node": "26.6.12",
 		"@types/sinon": "22.0.2",
-		"astro-seo-schema": "7.0.2",
+		"astro-seo-schema": "7.0.3",
 		"common-tags": "1.8.2",
 		"concurrently": "10.1.0",
 		"eslint": "10.17.0",
