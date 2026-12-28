@@ -52,6 +52,7 @@
 		"@types/mocha": "10.0.10",
 		"@types/node": "26.6.12",
 		"@types/sinon": "22.0.2",
+		"@typescript/native": "npm:typescript@7.1.2",
 		"astro-seo-schema": "7.0.3",
 		"common-tags": "1.8.2",
 		"concurrently": "10.1.0",
@@ -73,7 +74,7 @@
 		"sharp": "0.35.6",
 		"sinon": "22.1.0",
 		"tsx": "4.23.16",
-		"typescript": "7.1.2",
+		"typescript": "npm:@typescript/typescript6@6.0.2",
 		"wait-on": "9.5.1",
 		"zx": "8.8.5"
 	}

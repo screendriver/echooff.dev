@@ -17,7 +17,7 @@ lint-fix:
 	eslint --fix .
 
 @compile: sync
-	tsc
+	node ./node_modules/@typescript/native/bin/tsc
 
 @develop $FORCE_COLOR="1":
 	node ./source/start-develop.ts
