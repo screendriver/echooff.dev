@@ -8,7 +8,7 @@ import {
 	runtimeMentionRequestTimeoutMilliseconds
 } from "./runtime-blog-post-mentions.js";
 import {
-	createDisabledMentionCacheRepository,
+	disabledMentionCacheRepository,
 	readRuntimeMentionCacheRepositoryTask
 } from "./cache/runtime-mention-cache-repository.js";
 import { standardStreamRuntimeLogger } from "../runtime-logger.js";
@@ -22,7 +22,7 @@ const { blogPostId } = Astro.props;
 const blogPostUrl = createBlogPostAbsoluteUrl(Astro.site, blogPostId);
 const mentionCacheRepository = await (async () => {
 	if (import.meta.env.DEV) {
-		return createDisabledMentionCacheRepository();
+		return disabledMentionCacheRepository;
 	}
 
 	const repositoryResult = await readRuntimeMentionCacheRepositoryTask();
@@ -33,7 +33,7 @@ const mentionCacheRepository = await (async () => {
 				event: "mention_cache_database_open_failed"
 			});
 
-			return createDisabledMentionCacheRepository();
+			return disabledMentionCacheRepository;
 		},
 		Ok(repository) {
 			return repository;

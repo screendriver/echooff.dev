@@ -83,13 +83,14 @@ suite("Rybbit blog reaction analytics", function () {
 
 	test("does not allow an Rybbit delivery failure to escape", function () {
 		const deliveryFailure = new Error("Rybbit delivery failed");
+		const failingRybbitBrowserApi: RybbitBrowserApi = {
+			trackEvent(): void {
+				throw deliveryFailure;
+			}
+		};
 		const analytics = createRybbitBlogReactionAnalytics({
 			readRybbitBrowserApi(): RybbitBrowserApi {
-				return {
-					trackEvent(): void {
-						throw deliveryFailure;
-					}
-				};
+				return failingRybbitBrowserApi;
 			}
 		});
 

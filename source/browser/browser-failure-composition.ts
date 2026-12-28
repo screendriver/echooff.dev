@@ -29,15 +29,13 @@ function readBrowserWindow(): Window {
 	return browserWindow;
 }
 
-function createWindowBrowserFailureCapabilities(): BrowserFailureBootstrapCapabilities {
-	return {
-		addEventListener(eventName, listener): void {
-			const browserWindow = readBrowserWindow();
+const windowBrowserFailureCapabilities: BrowserFailureBootstrapCapabilities = {
+	addEventListener(eventName, listener): void {
+		const browserWindow = readBrowserWindow();
 
-			browserWindow.addEventListener(eventName, listener as EventListener);
-		}
-	};
-}
+		browserWindow.addEventListener(eventName, listener as EventListener);
+	}
+};
 
 function writeBrowserFailureToTerminal(error: unknown): void {
 	// eslint-disable-next-line no-console -- The fallback must stay independent from error reporting.
@@ -59,7 +57,7 @@ export const browserUnexpectedFailureReporter: UnexpectedFailureReporter = creat
 });
 
 const browserFailureBootstrap = createBrowserFailureBootstrap({
-	capabilities: createWindowBrowserFailureCapabilities(),
+	capabilities: windowBrowserFailureCapabilities,
 	reporter: browserUnexpectedFailureReporter
 });
 

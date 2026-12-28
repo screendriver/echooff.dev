@@ -16,27 +16,23 @@ type TestRuntimeApplicationDependencies = {
 	readRuntimeEnvironment: () => Task<unknown, Error>;
 };
 
-function createTestPublishedBlogPostCatalogue(): PublishedBlogPostCatalogue {
-	return {
-		hasPublishedBlogPost(postSlug): postSlug is PublishedBlogPostSlug {
-			return postSlug === "quiet-post";
-		}
-	};
-}
+const testPublishedBlogPostCatalogue: PublishedBlogPostCatalogue = {
+	hasPublishedBlogPost(postSlug): postSlug is PublishedBlogPostSlug {
+		return postSlug === "quiet-post";
+	}
+};
 
-function createTestBlogReactionRepository(): BlogReactionRepository {
-	return {
-		addReactionAndReadSnapshot() {
-			return resolveTask({ count: 1, reacted: true });
-		},
-		readSnapshot() {
-			return resolveTask({ count: 0, reacted: false });
-		},
-		removeReactionAndReadSnapshot() {
-			return resolveTask({ count: 0, reacted: false });
-		}
-	};
-}
+const testBlogReactionRepository: BlogReactionRepository = {
+	addReactionAndReadSnapshot() {
+		return resolveTask({ count: 1, reacted: true });
+	},
+	readSnapshot() {
+		return resolveTask({ count: 0, reacted: false });
+	},
+	removeReactionAndReadSnapshot() {
+		return resolveTask({ count: 0, reacted: false });
+	}
+};
 
 function createTestRuntimeApplicationDependencies(
 	readEnvironment: () => Task<unknown, Error> = () => {
@@ -45,10 +41,10 @@ function createTestRuntimeApplicationDependencies(
 ): TestRuntimeApplicationDependencies {
 	return {
 		loadPublishedBlogPostCatalogue() {
-			return resolveTask(createTestPublishedBlogPostCatalogue());
+			return resolveTask(testPublishedBlogPostCatalogue);
 		},
 		readBlogReactionRepository() {
-			return resolveTask(createTestBlogReactionRepository());
+			return resolveTask(testBlogReactionRepository);
 		},
 		readRuntimeEnvironment: readEnvironment
 	};
@@ -88,12 +84,12 @@ suite("createRuntimeBlogReactionApplicationServiceTaskReader()", function () {
 		runtimeApplicationDependencies.loadPublishedBlogPostCatalogue = () => {
 			catalogueLoadCount += 1;
 
-			return resolveTask(createTestPublishedBlogPostCatalogue());
+			return resolveTask(testPublishedBlogPostCatalogue);
 		};
 		runtimeApplicationDependencies.readBlogReactionRepository = () => {
 			repositoryReadCount += 1;
 
-			return resolveTask(createTestBlogReactionRepository());
+			return resolveTask(testBlogReactionRepository);
 		};
 
 		createRuntimeBlogReactionApplicationServiceTaskReader(
@@ -117,12 +113,12 @@ suite("createRuntimeBlogReactionApplicationServiceTaskReader()", function () {
 		runtimeApplicationDependencies.loadPublishedBlogPostCatalogue = () => {
 			catalogueLoadCount += 1;
 
-			return resolveTask(createTestPublishedBlogPostCatalogue());
+			return resolveTask(testPublishedBlogPostCatalogue);
 		};
 		runtimeApplicationDependencies.readBlogReactionRepository = () => {
 			repositoryReadCount += 1;
 
-			return resolveTask(createTestBlogReactionRepository());
+			return resolveTask(testBlogReactionRepository);
 		};
 		const reader = createRuntimeBlogReactionApplicationServiceTaskReader(
 			createTestRuntimeApplicationOptions(runtimeApplicationDependencies)
@@ -150,12 +146,12 @@ suite("createRuntimeBlogReactionApplicationServiceTaskReader()", function () {
 		runtimeApplicationDependencies.loadPublishedBlogPostCatalogue = () => {
 			catalogueLoadCount += 1;
 
-			return resolveTask(createTestPublishedBlogPostCatalogue());
+			return resolveTask(testPublishedBlogPostCatalogue);
 		};
 		runtimeApplicationDependencies.readBlogReactionRepository = () => {
 			repositoryReadCount += 1;
 
-			return resolveTask(createTestBlogReactionRepository());
+			return resolveTask(testBlogReactionRepository);
 		};
 		const reader = createRuntimeBlogReactionApplicationServiceTaskReader(
 			createTestRuntimeApplicationOptions(runtimeApplicationDependencies)

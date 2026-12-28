@@ -5,19 +5,17 @@ import { readRuntimeApplicationDatabaseTask } from "../../../database/runtime-ap
 import { createMentionCacheRepository } from "./mention-cache-database.ts";
 import type { MentionCacheEntry, MentionCacheRepository } from "./mention-cache.ts";
 
-export function createDisabledMentionCacheRepository(): MentionCacheRepository {
-	return {
-		deleteEntriesFetchedBefore() {
-			return resolveTask(Unit);
-		},
-		readEntry() {
-			return resolveTask(nothing<MentionCacheEntry>());
-		},
-		writeEntry() {
-			return resolveTask(Unit);
-		}
-	};
-}
+export const disabledMentionCacheRepository: MentionCacheRepository = {
+	deleteEntriesFetchedBefore() {
+		return resolveTask(Unit);
+	},
+	readEntry() {
+		return resolveTask(nothing<MentionCacheEntry>());
+	},
+	writeEntry() {
+		return resolveTask(Unit);
+	}
+};
 
 function createRuntimeMentionCacheRepositoryTaskReader(): () => Task<MentionCacheRepository, Error> {
 	let createdMentionCacheRepositoryTask: Maybe<Task<MentionCacheRepository, Error>> = nothing();
