@@ -17,7 +17,7 @@
 		"@sentry/node": "11.30.0",
 		"@sindresorhus/is": "8.1.0",
 		"arktype": "3.0.11",
-		"astro": "7.5.4",
+		"astro": "7.5.5",
 		"better-sqlite3": "13.2.0",
 		"date-fns": "4.4.0",
 		"ky": "2.3.0",
